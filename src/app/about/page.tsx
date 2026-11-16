@@ -143,9 +143,8 @@ export default function AboutPage() {
             <p>
               Rojit Pokharel is a <strong className="text-text-primary">Full-Stack Web Developer and System Architect</strong>{' '}
               from Kathmandu, Nepal. He is a full-stack developer at{' '}
-              <strong className="text-text-primary">Infinity Digital Agency</strong>, where he builds
-              production client applications across e-commerce, travel, education, insurance, and
-              restaurant domains.
+              <strong className="text-text-primary">eSewa Travels &amp; Tours</strong>, where he builds
+              production flight, hotel, and travel insurance booking applications.
             </p>
             <p>
               Beyond client work, he has built computer vision pipelines, server monitoring tools
@@ -259,7 +258,7 @@ export default function AboutPage() {
 
         {/* Achievements */}
         <ScrollReveal className="mb-16">
-          <SectionHeading eyebrow="Achievements" command="cat awards.md" />
+          <SectionHeading eyebrow="Achievements & Certifications" command="cat awards.md" />
           <ul className="space-y-2.5">
             {data.experience.achievements.map((achievement) => (
               <li key={achievement} className="flex gap-3 text-body-sm text-text-secondary leading-relaxed">

@@ -56,10 +56,10 @@ export const answers: AnswerItem[] = [
     category: 'about-roit',
     question: 'How much experience does Rojit Pokharel have?',
     shortAnswer:
-      'Rojit Pokharel has been a full-stack developer at Infinity Digital Agency in Kathmandu since 2025, and has delivered 12+ production client projects across e-commerce, travel, education, insurance, and restaurant domains.',
+      'Rojit Pokharel is a full-stack developer at eSewa Travels & Tours in Lalitpur, Nepal. He previously worked at Infinity Digital Agency and has delivered 12+ production client projects across e-commerce, travel, education, insurance, and restaurant domains.',
     answer: [
-      'He is a full-stack developer at Infinity Digital Agency in Kathmandu, where he builds and maintains production web applications with Laravel, React, and Next.js — including server setup, API integration, and database optimization.',
-      'Beyond agency work, he has built production projects across the stack: a multi-tenant restaurant SaaS, a UK insurance claim platform, an offline-first home services marketplace, e-commerce marketplaces, and AI/ML and computer vision pipelines.',
+      'He is a full-stack developer at eSewa Travels & Tours, where he builds and maintains production travel booking applications. His background includes Laravel, React, and Next.js, plus server setup, API integration, and database optimization.',
+      'Beyond client work, he has built production projects across the stack: a multi-tenant restaurant SaaS, a UK insurance claim platform, an offline-first home services marketplace, e-commerce marketplaces, and AI/ML and computer vision pipelines.',
       'He also has community and hackathon experience — a DataCamp Donates Fellow, R-Hackathon 2025 participant, and Turboline X IIMS Hackathon participant — plus a Bachelor of Science in Information Technology in progress at Techspire College.',
     ],
     relatedProjects: ['restaurant-management-saas', 'insurance-claim-platform', 'servicelink-marketplace'],
@@ -96,7 +96,7 @@ export const answers: AnswerItem[] = [
     shortAnswer:
       'Yes. Laravel is Rojit Pokharel\'s primary backend framework — he builds production SaaS, e-commerce, and management systems with Laravel, Filament, Reverb, and Livewire.',
     answer: [
-      'Laravel is the framework he works with daily at Infinity Digital Agency, building client applications across e-commerce, travel, education, and restaurant domains.',
+      'Laravel is a core framework in his stack, used across client applications and production systems in e-commerce, travel, education, and restaurant domains.',
       'His Laravel work includes multi-tenant SaaS with database-level isolation, real-time kitchen systems with Laravel Reverb, Filament v5 admin panels, Sanctum authentication, Spatie permissions, queue workers, and payment gateway integration.',
       'He is also a Django developer — the insurance and marketplace platforms are built with Django REST Framework and Django Channels — so he works across both Laravel and Django rather than one framework only.',
     ],
@@ -122,7 +122,7 @@ export const answers: AnswerItem[] = [
     shortAnswer:
       'Rojit Pokharel is based in Kathmandu, Nepal, and works with clients both locally and internationally.',
     answer: [
-      'He is a full-stack developer at Infinity Digital Agency in Ratopul, Kathmandu, and is studying for a Bachelor of Science in Information Technology at Techspire College.',
+      'He is a full-stack developer at eSewa Travels & Tours in Lalitpur, Nepal, and is studying for a Bachelor of Science in Information Technology at Techspire College.',
       'While based in Kathmandu, he delivers production systems for clients in Nepal and abroad, including a UK insurance platform.',
     ],
   },

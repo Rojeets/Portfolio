@@ -184,7 +184,7 @@
     "headline": "The person behind the production decisions.",
     "statement": "I build and ship production applications that survive real users, real servers, and real deadlines.",
     "details": [
-      "Full-stack Laravel developer at Infinity Digital Agency, building client applications across e-commerce, travel, education, and restaurant domains.",
+      "Full-stack developer at eSewa Travels & Tours, building production flight, hotel, and travel insurance booking applications.",
       "Beyond Laravel, I've built computer vision pipelines, server monitoring tools in Go, and AI/ML systems — giving me a full-stack view that goes beyond a single framework."
     ],
     "differentiators": [
@@ -367,6 +367,16 @@
               "App Router & SSR/SSG",
               "API Routes & Middleware",
               "Image & Font Optimization"
+            ]
+          },
+          {
+            "name": "Inertia.js",
+            "level": "Advanced",
+            "levelColor": "text-sky-400",
+            "subSkills": [
+              "Laravel Adapter",
+              "Server-Side Rendering",
+              "Shared Props & Forms"
             ]
           },
           {
@@ -602,6 +612,26 @@
               "GitHub Actions",
               "GitLab CI",
               "Automated Testing"
+            ]
+          },
+          {
+            "name": "MinIO",
+            "level": "Advanced",
+            "levelColor": "text-sky-400",
+            "subSkills": [
+              "S3-Compatible Storage",
+              "Bucket Policies & Lifecycle",
+              "Nginx Reverse Proxy"
+            ]
+          },
+          {
+            "name": "ClickUp",
+            "level": "Proficient",
+            "levelColor": "text-indigo-400",
+            "subSkills": [
+              "Task Workflows",
+              "Sprint Tracking",
+              "Team Collaboration"
             ]
           },
           {
@@ -2158,40 +2188,54 @@
   },
   "experience": {
     "sectionTitle": "Professional Experience",
-    "sectionSubtitle": "Agency work building production applications with Laravel and modern full-stack tooling.",
+    "sectionSubtitle": "Travel and agency work building production applications with Laravel, React, and modern full-stack tooling.",
     "roles": [
       {
         "title": "Full Stack Developer",
-        "company": "Infinity Digital Agency",
-        "location": "Ratopul, Kathmandu",
-        "period": "Feb 2026 - Present",
-        "description": "Developing and maintaining full-stack web applications using Laravel, React, and Next.js for agency clients. Handling server setup, API integration, and database optimization.",
+        "company": "eSewa Travels & Tours",
+        "location": "Pulchowk, Lalitpur",
+        "period": "Oct 2026 - Present",
+        "description": "Building and maintaining production travel booking applications for flights, hotels, and travel insurance at eSewa Travels & Tours.",
         "achievements": [
-          "Build and maintain full-stack web apps using Laravel, React, and Next.js for agency clients",
-          "Handle server setup, monitoring, and production issue resolution on Linux",
-          "Integrate APIs, authentication systems, and email services for client projects",
-          "Optimize MySQL, PostgreSQL, and MongoDB databases for performance and reliability",
-          "Collaborate with cross-functional teams to deliver scalable client applications"
+          "Develop and maintain full-stack features for flight, hotel, and travel insurance booking",
+          "Build and integrate secure APIs, databases, and frontend workflows",
+          "Support production releases and high-availability booking systems",
+          "Collaborate with cross-functional teams on travel product delivery"
         ]
       },
       {
         "title": "Full Stack Developer",
-        "company": "Infinity Digital Agency",
+        "company": "Infinity Digital Agency (IDA)",
         "location": "Ratopul, Kathmandu",
-        "period": "Aug 2025 - Feb 2026",
-        "description": "Developed backend functionality using Laravel, integrated frontends with React & Next.js, and assisted with server setup, API development, and technical documentation.",
+        "period": "Feb 2026 - Oct 2026",
+        "description": "Developed and maintained full-stack client applications using Laravel, React, and Next.js. Handled server setup, API integration, and database optimization.",
         "achievements": [
-          "Developed and maintained backend functionality using Laravel with React & Next.js frontends",
-          "Performed API development, authentication systems, and database management",
-          "Assisted with server setup, technical documentation, and client deliverables",
-          "Used Git, GitHub, GitLab, Postman, and Figma for team collaboration"
+          "Maintained, troubleshot, and improved existing frontend and backend codebases",
+          "Fixed bugs and shipped patches across production web applications",
+          "Handled server setup, monitoring, and production issue resolution",
+          "Integrated APIs, authentication mechanisms, and mail services",
+          "Optimized MySQL and PostgreSQL databases for performance and reliability",
+          "Supported deployment workflows and collaborated with senior developers and cross-functional teams"
         ]
       },
       {
-        "title": "AI Community Coordinator",
-        "company": "Pie N AI",
+        "title": "Intern",
+        "company": "Infinity Digital Agency (IDA)",
+        "location": "Ratopul, Kathmandu",
+        "period": "Aug 2025 - Feb 2026",
+        "description": "Worked across 8+ client projects with different objectives, using Laravel, Next.js, Django, React, Filament, and Inertia for full-stack delivery.",
+        "achievements": [
+          "Delivered 8+ client projects across full-stack web apps and system-level features",
+          "Built with Laravel, Next.js, Django, React, Filament, and Inertia",
+          "Handled APIs, MySQL/PostgreSQL databases, server setup, authentication, and mail configuration",
+          "Used Git, GitHub, GitLab, Postman, MinIO, and ClickUp in daily workflow"
+        ]
+      },
+      {
+        "title": "Outreach Coordinator",
+        "company": "PIE & AI",
         "location": "Kathmandu",
-        "period": "Dec 2024 - Present",
+        "period": "Oct 2024 - Present",
         "description": "Coordinating community learning events, workshops, and study sessions focused on AI and machine learning for a global learner community.",
         "achievements": [
           "Coordinated community learning events focused on AI and machine learning",
@@ -2205,7 +2249,7 @@
         "degree": "Bachelor of Science in Information Technology",
         "institution": "Techspire College",
         "location": "Kathmandu",
-        "period": "Sep 2024 - Present"
+        "period": "Sep 2024 - Sep 2027 (Expected)"
       },
       {
         "degree": "+2 Science (Computer Science)",
@@ -2217,7 +2261,9 @@
     "achievements": [
       "DataCamp Donates Fellow — selected for strong potential in data science and programming",
       "R-Hackathon 2025 — Built anonymous discussion platform with Laravel + Next.js",
-      "Turboline X IIMS Hackathon — Foul detection system using AI-based image analysis APIs"
+      "Turboline X IIMS Hackathon — Foul detection system using AI-based image analysis APIs",
+      "Certified Web Developer — Sagarmatha Engineering College",
+      "Certified Web Developer — Techspire College"
     ],
     "expertiseAreas": [
       "Full-Stack Web Development (Laravel, Django, React)",

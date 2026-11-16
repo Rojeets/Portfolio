@@ -11,7 +11,6 @@ import SpatialCore from '../components/three/SpatialCore'
 import CustomCursor from '../components/CustomCursor'
 import Script from 'next/script'
 import * as gtag from '../lib/gtag';
-import { Analytics } from "@vercel/analytics/next"
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
@@ -55,10 +54,10 @@ const jsonLd = {
       },
       worksFor: {
         '@type': 'Organization',
-        name: 'Infinity Digital Agency',
+        name: 'eSewa Travels & Tours',
         address: {
           '@type': 'PostalAddress',
-          addressLocality: 'Kathmandu',
+          addressLocality: 'Lalitpur',
           addressRegion: 'Bagmati',
           addressCountry: 'NP',
         },
@@ -286,7 +285,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className={`${spaceGrotesk.variable} ${geistSans.variable} ${geistMono.variable} min-h-screen bg-bg-void text-text-primary font-body flex flex-col antialiased`}>
-        <Analytics />
         <SmoothScroll>
           <a href="#hero-content" className="sr-only sr-only-focusable">
             Skip to content
