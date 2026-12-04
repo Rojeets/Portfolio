@@ -1,0 +1,271 @@
+{
+  "slug": "automated-blog-to-video-pipeline",
+  "sections": [
+    {
+      "type": "paragraph",
+      "content": "Every blog post I publish also becomes a video. Not because I film anything — because a pipeline turns the post into one: narration, scenes, captions, a 16:9 cut, a 9:16 cut, a Short and a thumbnail. One pass runs on a daily timer, and the only step that still needs me is the final look."
+    },
+    {
+      "type": "paragraph",
+      "content": "This is the automation behind it: what each stage does, where the gates are, and what broke before the gates existed. No upload credentials, no channel internals — just the design."
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Why Automate Content Generation"
+    },
+    {
+      "type": "paragraph",
+      "content": "Writing and video production share the same raw material but not the same tools. A post is text; a video needs timing, scenes, voice, aspect ratios and metadata. Doing that by hand for every post caps how often I can publish, and it makes quality depend on how much time I have that week."
+    },
+    {
+      "type": "paragraph",
+      "content": "The automation has one rule: **the source is the only source of truth**. The pipeline may arrange, compress and visualise a claim; it may not invent one. Every gate below exists to enforce that."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "The Shape of the Pipeline"
+    },
+    {
+      "type": "paragraph",
+      "content": "One pass is a chain of small stages. Each stage is a separate command, so the unattended run uses the same code path I can run by hand."
+    },
+    {
+      "type": "code",
+      "lang": "text",
+      "content": "intake -> claims -> facts gate -> script -> voice -> render -> QA\n       -> stage -> approve -> publish -> notify"
+    },
+    {
+      "type": "paragraph",
+      "content": "Each stage writes files the next one reads. Nothing is passed in memory between stages, so a failed pass leaves inspectable artefacts: the claims, the beats, the narration timeline, the render and the QA report."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Stage 1 — Intake"
+    },
+    {
+      "type": "paragraph",
+      "content": "Intake reads a fixed list of official feeds and stores only items that can be cited: a URL, a publisher, a date and the text the claim is drawn from. Hosts are allowlisted first; an unlisted host never becomes evidence. The same table is checked for duplicates, so an item cannot quietly become two episodes."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Stage 2 — Claims, Not Scripts"
+    },
+    {
+      "type": "paragraph",
+      "content": "The script is not written first. The pipeline first builds a claim list: the factual statements the episode will make, each with the exact source string behind it. A claim carries its status."
+    },
+    {
+      "type": "code",
+      "lang": "json",
+      "content": "{\n  \"claim\": \"The service now supports scheduled retries.\",\n  \"status\": \"CONFIRMED\",\n  \"source\": \"vendor.example.com/blog/retries\",\n  \"date\": \"2026-11-18\",\n  \"quote\": \"<exact sentence from the source>\"\n}"
+    },
+    {
+      "type": "paragraph",
+      "content": "`CONFIRMED` means an allowlisted host said it and the item carries a date. `REPORTED` means a second-tier publication said it. `OPINION` is the house line — a take, not a fact. On-screen numbers and commands need an attribution line. The claim list is the unit the rest of the pipeline works from, and it is reviewable before anything is rendered."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "The Facts Gate"
+    },
+    {
+      "type": "paragraph",
+      "content": "This is the gate that makes unattended publishing defensible. It rejects the run — not just the claim — when any of these is true:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "A claim's quote does not appear verbatim in the fetched source",
+        "A `CONFIRMED` claim has no date, or its host is not allowlisted",
+        "A claim uses a blocked word such as `leaked`, `breaking` or `exclusive`",
+        "`confirmed` appears for anything that is not actually `CONFIRMED`",
+        "A number on screen has no attribution and date"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": "A rejected pass never reaches render. It mails the failing claim and the reason, and writes the same text to the run log, so the next pass can start from the exact point."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Stage 3 — Script to Beats"
+    },
+    {
+      "type": "paragraph",
+      "content": "A beat is one idea with a start, an end and a scene type. The script stage maps claims to beats and picks a visual per beat: headline, stat, tree, config, path, timeline, compare, sticker, stamp, takeaway, question or sources. Scene decisions come from the claim, not from a template that repeats. The rule that matters: **scene changes are timed to the narration**, never spaced evenly across the runtime."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Stage 4 — Voice With a Real Timeline"
+    },
+    {
+      "type": "paragraph",
+      "content": "Narration is synthesised as one continuous track, not one file per beat. The model returns word boundaries, and the pipeline aligns the script tokens to those boundaries to get each beat's true start. Pauses inside the track are tightened to a fixed ceiling, so a render can never contain a silent hole longer than QA allows. The output is a timeline file: durations, starts and caption cues."
+    },
+    {
+      "type": "paragraph",
+      "content": "The reason is simple: if picture is timed from guesses, sync drifts. If it is timed from the measure, the video and the voice cannot disagree."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Stage 5 — Render"
+    },
+    {
+      "type": "paragraph",
+      "content": "Frames are drawn in code at 30 fps, not assembled by hand. The renderer produces 1920x1080 and 1080x1920 from the same beats, with 6–8 frame crossfades, a small push-in on long beats and a burned-in lower-third caption. Audio is normalised to −14 LUFS with a true peak below −1 dBTP, and the container is H.264/AAC with fast start."
+    },
+    {
+      "type": "paragraph",
+      "content": "Thumbnail and cover come from the same scene system, so a title change does not mean reopening an editor. The renderer also writes a layout file with the measured geometry of every scene. QA reads that file; it does not guess from pixels."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Stage 6 — QA Is a Gate, Not a Review"
+    },
+    {
+      "type": "paragraph",
+      "content": "A render is not done when it looks okay. It is done when the numbers pass. The gate reports values, not opinions."
+    },
+    {
+      "type": "table",
+      "header": ["Check", "What fails the render"],
+      "rows": [
+        ["Duration sync", "audio and video differ by more than 0.1 s"],
+        ["Black frames", "any black frame at the start, end or middle"],
+        ["Silence", "internal silence longer than the limit"],
+        ["Loudness", "outside −14 LUFS, or true peak above −1 dBTP"],
+        ["Container", "wrong resolution, frame rate or codec"],
+        ["Headline geometry", "text outside the frame, or below the fill and safe-area rules"],
+        ["Scene variety", "fewer than seven scene types, or the same type twice in a row"],
+        ["Caption coverage", "a gap in cues, or caption ink in the bottom safe band"],
+        ["Attribution", "a number on screen without a source and date"],
+        ["OCR", "headline unreadable at 640 px wide"]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": "Visual review stays human. The pipeline can measure geometry and OCR text; it cannot tell whether a frame feels right. Every episode ends with a contact sheet and the line *visual review pending*. That boundary is deliberate."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Stage 7 — Stage, Approve, Publish"
+    },
+    {
+      "type": "paragraph",
+      "content": "A passing render is copied into a queue folder with its metadata, QA report and state file. Publishing is a separate step that refuses to run unless the item is approved, under the daily cap, and the stored token owns the expected channel. Uploads default to private, and a dry-run mode prints the plan without sending anything. If any of that is wrong, the worst case is a private video that never went public."
+    },
+    {
+      "type": "paragraph",
+      "content": "The daily timer runs one pass. If intake finds nothing citable, or the facts gate rejects everything, or QA fails, the pass stops and mails the reason. A quiet day is a reported stop, not a silent gap."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "The Second Lane: How-To Episodes"
+    },
+    {
+      "type": "paragraph",
+      "content": "News is time-sensitive and cheap. A how-to is different: it is a skill the viewer can repeat, so the evidence standard is higher. The pipeline runs the steps for real in a disposable Ubuntu container and keeps the transcript. A command and the line it printed must both appear in that log, character for character, or the episode does not ship."
+    },
+    {
+      "type": "paragraph",
+      "content": "Behaviour claims carry an official documentation URL and a verbatim quote, checked against a cached snapshot. Quotes expire after a year so stale docs cannot ride along. Anything the container cannot honestly run — systemd, a real domain, firewall changes — is still shown, but labelled `example — not executed`, with no invented output. A safety scan blocks the usual footguns: world-writable permissions, a database bound to every interface, a disabled firewall, plaintext secrets, real IPs or domains."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "What Breaks in Practice"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**A quote that looked right but was paraphrased** — the gate rejected the pass; the fix was to quote the source, not remember it",
+        "**An upload that returned 403** — publishing stopped, the files stayed in the queue, and the next pass did not double-post",
+        "**A token for the wrong channel** — the guard refused before upload; the account check is not optional",
+        "**A 7-second static scene** — still a valid render, but the pacing report flagged it before a viewer did",
+        "**1.25 s of internal silence** — measured, then removed; not audible until you watch the whole thing",
+        "**Placeholders creeping into a demo** — the safety scan caught a real-looking host before rendering"
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "What It Changed"
+    },
+    {
+      "type": "paragraph",
+      "content": "In the first three weeks the pipeline produced seven uploads across five episodes, from 47 seconds to just over two and a half minutes. The same pass emits the 16:9 cut, the 9:16 cut, the Short, the thumbnail and the cover. A full pass — intake to QA — completed in about two and a half minutes on my machine."
+    },
+    {
+      "type": "paragraph",
+      "content": "Quality stopped being a function of how much time I have. The measured set holds 0 black frames, audio/video drift under 0.1 s and loudness around −14.5 LUFS. Sixteen tests pin the rules that broke during the first version, so a regression fails a test instead of shipping."
+    },
+    {
+      "type": "paragraph",
+      "content": "The bigger change is cadence. I can publish on a schedule without editing on a schedule. The work moved from *make a video* to *approve a video* — and the gates are what make that trade acceptable."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "What Stays Manual"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**Visual review** — the one thing the pipeline cannot do honestly",
+        "**The one-time OAuth consent** for uploads",
+        "**Approval** when the run is not set to publish automatically",
+        "**Taste** — what to cover, what to skip, and what the channel should sound like"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": "Automation did not remove judgment. It removed the repeated mechanical work around judgment, so judgment gets the time instead."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Lessons"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "**Make the source the only source of truth** — a gate that checks quotes is worth more than a prompt that asks for accuracy",
+        "**Put the hard stop before the expensive stage** — facts first, render second; a rejected claim should cost seconds, not a render",
+        "**Time pictures from the narration** — measured beats beat evenly spaced guesses every time",
+        "**Report numbers, not opinions** — *looks fine* is not a QA result; 0.056 s of drift is",
+        "**Keep the human boundary explicit** — the pipeline should say what it did not check",
+        "**Automate the path, not just the happy path** — the queue, the cap, the dry run and the channel guard matter more than the renderer"
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Final Thoughts"
+    },
+    {
+      "type": "paragraph",
+      "content": "The interesting part of this automation is not the renderer. It is the chain of small refusals: a quote that cannot be verified, a scene that cannot be timed, a render that cannot pass, an upload that cannot go to the wrong place. Each one is boring on its own. Together they are the reason the pipeline can run without me watching it."
+    },
+    {
+      "type": "paragraph",
+      "content": "If you are building something similar, start with the gate, not the generator. The generator is the easy part. Deciding what the system is not allowed to do is the design."
+    }
+  ]
+}

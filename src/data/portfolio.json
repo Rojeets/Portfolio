@@ -1560,6 +1560,39 @@
     "backgroundImage": "/images/blog-bg.jpg",
     "items": [
       {
+        "slug": "automated-blog-to-video-pipeline",
+        "title": "How I Automated Turning Blog Posts Into Videos",
+        "date": "2026-12-04",
+        "readTime": "10 min read",
+        "excerpt": "One unattended pass turns a blog post into narration, scenes, a 16:9 cut, a 9:16 cut, a Short and a thumbnail — with facts gates and numeric QA deciding what is allowed to publish.",
+        "tags": ["Automation", "Python", "FFmpeg", "Content Pipeline", "DevOps"],
+        "image": "/images/blog-video-pipeline.jpg",
+        "keywords": [
+          "automated video generation pipeline",
+          "blog to video automation",
+          "ffmpeg automation python",
+          "text to speech video pipeline",
+          "content pipeline automation",
+          "automated youtube pipeline",
+          "video qa automation",
+          "fact checking pipeline"
+        ],
+        "faq": [
+          {
+            "question": "How does the pipeline turn a post into a video?",
+            "answer": "It builds a claim list from the post or an official source, gates every claim against a verbatim quote, turns the claims into timed beats, synthesises one continuous narration track, renders 16:9 and 9:16 frames in code, runs numeric QA, then queues the result for approval. Each stage writes a file the next stage reads, so a failed pass leaves inspectable artefacts."
+          },
+          {
+            "question": "How do you stop it inventing facts?",
+            "answer": "The source is the only source of truth. A claim is accepted only if its quote appears verbatim in the fetched source, its host is allowlisted, and it carries a date. Hype words are blocked, and 'confirmed' is reserved for claims that really are. A failed gate stops the pass before render and mails the reason."
+          },
+          {
+            "question": "What does the QA gate check?",
+            "answer": "Duration sync within 0.1 s, black frames, internal silence, loudness to −14 LUFS with true peak under −1 dBTP, resolution/fps/codec, headline geometry, scene variety, caption coverage and placement, number attribution, and OCR of the headline. Visual review stays human; the pipeline reports what it measured and says what it did not check."
+          }
+        ]
+      },
+      {
         "slug": "how-i-built-s3-compatible-object-storage-minio-nginx",
         "title": "How I Built S3-Compatible Object Storage with MinIO and Nginx for Production Laravel Apps",
         "date": "2026-10-07",

@@ -1,4 +1,5 @@
 import aiReferee from './ai-referee-football-player-tracking.json'
+import automatedBlogToVideo from './automated-blog-to-video-pipeline.json'
 import chooseWebDevelopment from './choose-web-development-company-kathmandu.json'
 import fullstack from './fullstack-developer-skills-2026.json'
 import gitStats from './git-stats-npm-package.json'
@@ -14,6 +15,7 @@ import type { BlogPostContent } from '@/lib/types'
 
 const posts = [
   aiReferee,
+  automatedBlogToVideo,
   chooseWebDevelopment,
   fullstack,
   gitStats,

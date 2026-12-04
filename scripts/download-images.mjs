@@ -26,6 +26,7 @@ const images = {
   'blog-skills.jpg': 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&q=80',
   'blog-ssh.jpg': 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&q=80',
   'blog-minio.jpg': 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=800&q=80',
+  'blog-video-pipeline.jpg': 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=800&q=80',
 }
 
 function download(url, dest) {
